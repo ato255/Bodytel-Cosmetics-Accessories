@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Location | BODYTEL COSMETICS</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #fbf8f3;
+    color: #292522;
+}
+
+header {
+    background: white;
+    min-height: 85px;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    letter-spacing: 4px;
+}
+
+.logo span {
+    display: block;
+    color: #b58a55;
+    font-size: 10px;
+    letter-spacing: 5px;
+}
+
+nav {
+    display: flex;
+    gap: 23px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #292522;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+nav a:hover {
+    color: #b58a55;
+}
+
+.menu {
+    display: none;
+    background: none;
+    border: 0;
+    font-size: 27px;
+}
+
+.banner {
+    height: 330px;
+    background:
+    linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+    url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1400')
+    center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.banner h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+}
+
+.location {
+    padding: 80px 8%;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.location h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.location p {
+    color: #756f68;
+    margin-bottom: 20px;
+}
+
+.location iframe {
+    width: 100%;
+    height: 420px;
+    border: none;
+}
+
+.btn {
+    display: inline-block;
+    background: #b58a55;
+    color: white;
+    text-decoration: none;
+    padding: 14px 25px;
+    font-size: 12px;
+}
+
+.btn:hover {
+    background: #292522;
+}
+
+footer {
+    background: #151210;
+    color: white;
+    text-align: center;
+    padding: 40px 15px;
+}
+
+footer p {
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+@media(max-width:850px) {
+    .menu {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 85px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 25px;
+        flex-direction: column;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .location {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        BODYTEL
+        <span>COSMETICS</span>
+    </div>
+
+    <button class="menu" onclick="toggleMenu()">☰</button>
+
+    <nav id="navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="shop.html">Shop</a>
+        <a href="contact.html">Contact</a>
+        <a href="location.html">Location</a>
+        <a href="cart.html">Cart 🛒</a>
+    </nav>
+
+</header>
+
+<section class="banner">
+    <div>
+        <h1>Visit Our Store</h1>
+        <p>WE LOOK FORWARD TO WELCOMING YOU</p>
+    </div>
+</section>
+
+<section class="location">
+
+    <div>
+
+        <h2>Find BODYTEL</h2>
+
+        <p>
+            Visit BODYTEL COSMETICS, HAIR & ACCESSORIES
+            for beauty products, hair collections and
+            fashionable accessories.
+        </p>
+
+        <p>
+            <strong>Our Address:</strong><br>
+            Madina Estate Junction,<br>
+            Accra, Ghana.
+        </p>
+
+        <a
+        href="https://www.google.com/maps/search/?api=1&query=Madina+Estate+Junction+Accra+Ghana"
+        target="_blank"
+        rel="noopener"
+        class="btn">
+            GET DIRECTIONS
+        </a>
+
+    </div>
+
+    <iframe
+    src="https://www.google.com/maps?q=Madina+Estate+Junction+Accra+Ghana&output=embed"
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    title="Map showing Madina Estate Junction">
+    </iframe>
+
+</section>
+
+<footer>
+    <h2>BODYTEL COSMETICS</h2>
+    <p>Beauty • Hair • Accessories</p>
+    <p>© 2026 BODYTEL COSMETICS. All Rights Reserved.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navigation").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

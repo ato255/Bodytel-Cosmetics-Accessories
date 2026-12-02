@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Shopping Cart | BODYTEL COSMETICS</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #fbf8f3;
+    color: #292522;
+}
+
+header {
+    background: white;
+    min-height: 85px;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    letter-spacing: 4px;
+}
+
+.logo span {
+    display: block;
+    color: #b58a55;
+    font-size: 10px;
+    letter-spacing: 5px;
+}
+
+nav {
+    display: flex;
+    gap: 23px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #292522;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+nav a:hover {
+    color: #b58a55;
+}
+
+.menu {
+    display: none;
+    background: none;
+    border: 0;
+    font-size: 27px;
+}
+
+.banner {
+    height: 300px;
+    background:
+    linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+    url('https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=1400')
+    center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+.banner h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+}
+
+.cart-section {
+    padding: 70px 8%;
+    min-height: 400px;
+}
+
+.cart-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    margin-bottom: 30px;
+}
+
+.cart-item {
+    background: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.04);
+}
+
+.cart-item h3 {
+    font-size: 16px;
+}
+
+.cart-item p {
+    color: #b58a55;
+    font-size: 14px;
+}
+
+.cart-item button {
+    border: none;
+    background: #8d2929;
+    color: white;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.summary {
+    margin-top: 30px;
+    padding: 25px;
+    background: white;
+    text-align: right;
+}
+
+.summary h3 {
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.btn {
+    display: inline-block;
+    background: #b58a55;
+    color: white;
+    padding: 14px 25px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.btn:hover {
+    background: #292522;
+}
+
+.empty {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+footer {
+    background: #151210;
+    color: white;
+    text-align: center;
+    padding: 40px 15px;
+}
+
+footer p {
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+@media(max-width:850px) {
+    .menu {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 85px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 25px;
+        flex-direction: column;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .cart-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .banner h1 {
+        font-size: 36px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        BODYTEL
+        <span>COSMETICS</span>
+    </div>
+
+    <button class="menu" onclick="toggleMenu()">☰</button>
+
+    <nav id="navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="shop.html">Shop</a>
+        <a href="contact.html">Contact</a>
+        <a href="location.html">Location</a>
+        <a href="cart.html">Cart 🛒</a>
+    </nav>
+
+</header>
+
+<section class="banner">
+    <h1>Shopping Cart</h1>
+</section>
+
+<section class="cart-section">
+
+    <h2>Your Selected Products</h2>
+
+    <div id="cart-items"></div>
+
+    <div class="summary">
+
+        <h3 id="cart-total">Total: GH₵ 0.00</h3>
+
+        <a href="shop.html" class="btn">
+            CONTINUE SHOPPING
+        </a>
+
+        <a href="contact.html" class="btn">
+            CONTACT US TO ORDER
+        </a>
+
+    </div>
+
+</section>
+
+<footer>
+    <h2>BODYTEL COSMETICS</h2>
+    <p>Beauty • Hair • Accessories</p>
+    <p>© 2026 BODYTEL COSMETICS. All Rights Reserved.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navigation").classList.toggle("active");
+}
+
+function getCart() {
+    try {
+        return JSON.parse(localStorage.getItem("bodytelCart")) || [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveCart(cart) {
+    localStorage.setItem("bodytelCart", JSON.stringify(cart));
+}
+
+function displayCart() {
+
+    const cart = getCart();
+
+    const cartItems = document.getElementById("cart-items");
+    const totalDisplay = document.getElementById("cart-total");
+
+    cartItems.replaceChildren();
+
+    let total = 0;
+
+    if (cart.length === 0) {
+
+        const emptyMessage = document.createElement("p");
+        emptyMessage.className = "empty";
+        emptyMessage.textContent = "Your shopping cart is currently empty.";
+
+        const shopLink = document.createElement("a");
+        shopLink.href = "shop.html";
+        shopLink.className = "btn";
+        shopLink.textContent = "START SHOPPING";
+
+        cartItems.append(emptyMessage, shopLink);
+
+        totalDisplay.textContent = "Total: GH₵ 0.00";
+
+        return;
+    }
+
+    cart.forEach(function(item, index) {
+
+        const itemTotal = item.price * item.qty;
+        total += itemTotal;
+
+        const row = document.createElement("div");
+        row.className = "cart-item";
+
+        const details = document.createElement("div");
+
+        const name = document.createElement("h3");
+        name.textContent = item.name;
+
+        const quantity = document.createElement("p");
+        quantity.textContent = "Quantity: " + item.qty;
+
+        const price = document.createElement("p");
+        price.textContent =
+            "GH₵ " + item.price.toFixed(2) + " each";
+
+        const subtotal = document.createElement("p");
+        subtotal.textContent =
+            "Subtotal: GH₵ " + itemTotal.toFixed(2);
+
+        details.append(name, quantity, price, subtotal);
+
+        const removeButton = document.createElement("button");
+        removeButton.textContent = "Remove Item";
+
+        removeButton.addEventListener("click", function() {
+            removeItem(index);
+        });
+
+        row.append(details, removeButton);
+        cartItems.appendChild(row);
+
+    });
+
+    totalDisplay.textContent =
+        "Total: GH₵ " + total.toFixed(2);
+}
+
+function removeItem(index) {
+
+    let cart = getCart();
+
+    cart.splice(index, 1);
+
+    saveCart(cart);
+
+    displayCart();
+}
+
+displayCart();
+</script>
+
+</body>
+</html>

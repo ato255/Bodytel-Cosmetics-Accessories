@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Shop | BODYTEL COSMETICS</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #fbf8f3;
+    color: #292522;
+}
+
+header {
+    background: white;
+    min-height: 85px;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    letter-spacing: 4px;
+}
+
+.logo span {
+    display: block;
+    color: #b58a55;
+    font-size: 10px;
+    letter-spacing: 5px;
+}
+
+nav {
+    display: flex;
+    gap: 23px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #292522;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+nav a:hover {
+    color: #b58a55;
+}
+
+.menu {
+    display: none;
+    background: none;
+    border: 0;
+    font-size: 27px;
+}
+
+.banner {
+    height: 350px;
+    background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+    url('https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=1400')
+    center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.banner h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 50px;
+}
+
+.banner p {
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+.shop {
+    padding: 75px 8%;
+}
+
+.shop-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.shop-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+}
+
+.shop-heading p {
+    color: #777;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 25px;
+}
+
+.product {
+    background: white;
+    padding-bottom: 25px;
+    text-align: center;
+    box-shadow: 0 5px 25px rgba(0,0,0,.05);
+    overflow: hidden;
+}
+
+.product img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.product h3 {
+    margin: 15px 5px 5px;
+    font-size: 16px;
+}
+
+.product p {
+    color: #b58a55;
+    margin: 8px 0 15px;
+    font-weight: 600;
+}
+
+.product button {
+    background: #b58a55;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    cursor: pointer;
+}
+
+.product button:hover {
+    background: #292522;
+}
+
+.notice {
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+    margin-top: 30px;
+}
+
+footer {
+    background: #151210;
+    color: white;
+    text-align: center;
+    padding: 40px 15px;
+}
+
+footer p {
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+@media(max-width:1000px) {
+    .products {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:850px) {
+    .menu {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 85px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 25px;
+        flex-direction: column;
+    }
+
+    nav.active {
+        display: flex;
+    }
+}
+
+@media(max-width:550px) {
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .banner h1 {
+        font-size: 35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        BODYTEL
+        <span>COSMETICS</span>
+    </div>
+
+    <button class="menu" onclick="toggleMenu()">☰</button>
+
+    <nav id="navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="shop.html">Shop</a>
+        <a href="contact.html">Contact</a>
+        <a href="location.html">Location</a>
+        <a href="cart.html">Cart 🛒 (<span id="cart-count">0</span>)</a>
+    </nav>
+
+</header>
+
+<section class="banner">
+    <div>
+        <p>EXPLORE OUR COLLECTION</p>
+        <h1>Our Products</h1>
+    </div>
+</section>
+
+<section class="shop">
+
+    <div class="shop-heading">
+        <h2>Discover Our Collection</h2>
+        <p>Beauty, hair and accessories selected for you.</p>
+    </div>
+
+    <div class="products">
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700" alt="Glow Skin Set">
+            <h3>Glow Skin Set</h3>
+            <p>GH₵ 180.00</p>
+            <button class="add-cart" data-name="Glow Skin Set" data-price="180">
+                Add to Cart
+            </button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=700" alt="Beauty Essentials">
+            <h3>Beauty Essentials</h3>
+            <p>GH₵ 95.00</p>
+            <button class="add-cart" data-name="Beauty Essentials" data-price="95">
+                Add to Cart
+            </button>
+        </div>
+
+        <div class="product">
+            <img src="wig12.jpeg" alt="Hair Care Bundle">
+            <h3>Hair Care Bundle</h3>
+            <p>GH₵ 140.00</p>
+            <button class="add-cart" data-name="Hair Care Bundle" data-price="140">
+                Add to Cart
+            </button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700" alt="Fashion Accessories">
+            <h3>Fashion Accessories</h3>
+            <p>GH₵ 75.00</p>
+            <button class="add-cart" data-name="Fashion Accessories" data-price="75">
+                Add to Cart
+            </button>
+        </div>
+
+    </div>
+
+    <p class="notice">
+        Product images and prices are samples. Replace them with BODYTEL's actual products and prices.
+    </p>
+
+</section>
+
+<footer>
+    <h2>BODYTEL COSMETICS</h2>
+    <p>Beauty • Hair • Accessories</p>
+    <p>© 2026 BODYTEL COSMETICS. All Rights Reserved.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navigation").classList.toggle("active");
+}
+
+function getCart() {
+    try {
+        return JSON.parse(localStorage.getItem("bodytelCart")) || [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveCart(cart) {
+    localStorage.setItem("bodytelCart", JSON.stringify(cart));
+}
+
+function updateCartCount() {
+    const cart = getCart();
+
+    const count = cart.reduce(function(total, item) {
+        return total + item.qty;
+    }, 0);
+
+    document.getElementById("cart-count").textContent = count;
+}
+
+document.querySelectorAll(".add-cart").forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        const name = button.dataset.name;
+        const price = Number(button.dataset.price);
+
+        let cart = getCart();
+
+        const existingProduct = cart.find(function(item) {
+            return item.name === name;
+        });
+
+        if (existingProduct) {
+            existingProduct.qty += 1;
+        } else {
+            cart.push({
+                name: name,
+                price: price,
+                qty: 1
+            });
+        }
+
+        saveCart(cart);
+        updateCartCount();
+
+        button.textContent = "Added ✓";
+
+        setTimeout(function() {
+            button.textContent = "Add to Cart";
+        }, 1000);
+
+    });
+
+});
+
+updateCartCount();
+</script>
+
+</body>
+</html>

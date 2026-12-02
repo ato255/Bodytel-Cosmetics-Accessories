@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BODYTEL COSMETICS | Home</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #fbf8f3;
+    color: #292522;
+}
+
+header {
+    background: white;
+    min-height: 85px;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    letter-spacing: 4px;
+}
+
+.logo span {
+    display: block;
+    color: #b58a55;
+    font-size: 10px;
+    letter-spacing: 5px;
+}
+
+nav {
+    display: flex;
+    gap: 23px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #292522;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+nav a:hover {
+    color: #b58a55;
+}
+
+.menu {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.hero {
+    height: 650px;
+    background:
+    linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.3)),
+    url('https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=1400')
+    center/cover;
+    display: flex;
+    align-items: center;
+    padding: 80px 8%;
+    color: white;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 15px;
+    margin-bottom: 25px;
+    line-height: 1.8;
+}
+
+.btn {
+    display: inline-block;
+    background: #b58a55;
+    color: white;
+    padding: 14px 25px;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.btn:hover {
+    background: #292522;
+}
+
+.welcome {
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.welcome h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.welcome p {
+    max-width: 700px;
+    margin: auto;
+    color: #756f68;
+    line-height: 1.8;
+}
+
+.collections {
+    padding: 30px 8% 80px;
+    text-align: center;
+}
+
+.collections h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    margin-bottom: 35px;
+}
+
+.collection-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.collection {
+    background: white;
+    padding-bottom: 25px;
+}
+
+.collection img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+}
+
+.collection h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin: 20px 0;
+}
+
+.collection a {
+    color: #b58a55;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.experience {
+    background: #211c19;
+    color: white;
+    text-align: center;
+    padding: 80px 8%;
+}
+
+.experience h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.experience p {
+    margin-bottom: 25px;
+    color: #ddd;
+}
+
+.visit {
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.visit h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.visit p {
+    margin-bottom: 25px;
+    color: #756f68;
+}
+
+footer {
+    background: #151210;
+    color: white;
+    text-align: center;
+    padding: 40px 15px;
+}
+
+footer p {
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+@media(max-width:850px) {
+
+    .menu {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 85px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 25px;
+        flex-direction: column;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .collection-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        BODYTEL
+        <span>COSMETICS</span>
+    </div>
+
+    <button class="menu" onclick="toggleMenu()">☰</button>
+
+    <nav id="navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="shop.html">Shop</a>
+        <a href="contact.html">Contact</a>
+        <a href="location.html">Location</a>
+        <a href="cart.html">Cart 🛒</a>
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <div>
+        <p>BEAUTY • HAIR • ACCESSORIES</p>
+
+        <h1>Elegance Is<br>A Lifestyle.</h1>
+
+        <p>
+            Discover beauty, confidence and sophistication
+            with BODYTEL COSMETICS, HAIR & ACCESSORIES.
+        </p>
+
+        <a href="shop.html" class="btn">
+            EXPLORE OUR PRODUCTS
+        </a>
+    </div>
+
+</section>
+
+<section class="welcome">
+
+    <h2>Welcome To BODYTEL</h2>
+
+    <p>
+        At BODYTEL, we believe beauty is more than appearance.
+        It is confidence, personality and self-expression.
+        We provide cosmetics, hair products and fashionable
+        accessories to complement your lifestyle.
+    </p>
+
+</section>
+
+<section class="collections">
+
+    <h2>Explore Our Collections</h2>
+
+    <div class="collection-grid">
+
+        <div class="collection">
+
+            <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700" alt="Beauty products">
+
+            <h3>Beauty Products</h3>
+
+            <a href="shop.html">SHOP NOW →</a>
+
+        </div>
+
+        <div class="collection">
+
+            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=700" alt="Hair products">
+
+            <h3>Hair Collection</h3>
+
+            <a href="shop.html">SHOP NOW →</a>
+
+        </div>
+
+        <div class="collection">
+
+            <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700" alt="Fashion accessories">
+
+            <h3>Fashion Accessories</h3>
+
+            <a href="shop.html">SHOP NOW →</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="experience">
+
+    <h2>Experience The BODYTEL Difference</h2>
+
+    <p>
+        Quality products, beautiful collections and
+        excellent customer service.
+    </p>
+
+    <a href="about.html" class="btn">ABOUT US</a>
+
+</section>
+
+<section class="visit">
+
+    <h2>Visit Our Store</h2>
+
+    <p>
+        Find us at Madina Estate Junction, Accra, Ghana.
+    </p>
+
+    <a href="location.html" class="btn">FIND OUR LOCATION</a>
+
+</section>
+
+<footer>
+
+    <h2>BODYTEL COSMETICS</h2>
+
+    <p>Beauty • Hair • Accessories</p>
+
+    <p>© 2026 BODYTEL COSMETICS. All Rights Reserved.</p>
+
+</footer>
+
+<script>
+
+function toggleMenu() {
+    document.getElementById("navigation").classList.toggle("active");
+}
+
+</script>
+
+</body>
+</html>
